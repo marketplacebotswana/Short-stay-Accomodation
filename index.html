@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Short Stay Accommodation | Furnished Apartments in Gaborone &amp; Maun</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Custom Tailwind Config matching the emerald & gold apartment aesthetic -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            stay: {
+              950: '#071410',
+              900: '#0C241C',
+              800: '#14382C',
+            },
+            accentgold: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            whatsapp: {
+              500: '#10B981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-sans bg-stone-50 text-stone-800 antialiased selection:bg-amber-200 selection:text-stay-900">
+
+  <!-- Concept Preview Banner -->
+  <div class="bg-stay-950 text-stone-300 text-xs py-2 px-4 text-center border-b border-emerald-950">
+    <span>🏙️ <strong>Concept Preview:</strong> Tailored 1-page website mockup for <strong>Short Stay Accommodation</strong> &bull; WhatsApp (+267 71 788 673), Airbnb, TikTok &amp; Facebook connected.</span>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-stay-900 text-accentgold-400 flex items-center justify-center font-extrabold text-base shadow-sm group-hover:bg-stay-800 transition-colors">
+            SS
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="text-base sm:text-lg font-extrabold tracking-tight text-stay-900">Short Stay Accommodation</span>
+            <span class="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">Gaborone &bull; Maun &amp; Beyond</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-600">
+          <a href="#gallery" class="hover:text-stay-900 transition-colors">The Space</a>
+          <a href="#amenities" class="hover:text-stay-900 transition-colors">Highlights</a>
+          <a href="#links" class="hover:text-stay-900 transition-colors">Airbnb &amp; Socials</a>
+          <a href="#contact" class="hover:text-stay-900 transition-colors">Book a Stay</a>
+        </nav>
+
+        <!-- Action CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/26771788673?text=Dumela%20Short%20Stay%20Accommodation%2C%20I%20would%20like%20to%20check%20availability%20and%20rates."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all active:scale-95">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span class="hidden sm:inline">Check Availability</span>
+            <span class="sm:hidden">Book</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+                  class="md:hidden p-2 rounded-lg text-stone-600 hover:bg-stone-100 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-stone-100 space-y-1">
+        <a href="#gallery" class="block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-stone-100">The Space</a>
+        <a href="#amenities" class="block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-stone-100">Highlights</a>
+        <a href="#links" class="block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-stone-100">Airbnb &amp; Socials</a>
+        <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-stone-100">Book a Stay</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-stay-900 text-white overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-accentgold-400/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-whatsapp-500/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-22 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-emerald-100">
+            <span class="w-2 h-2 rounded-full bg-accentgold-400"></span>
+            <span>Always Open &bull; Gaborone CBD, Maun &amp; 5+ Locations</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Stylish Furnished Stays in the Heart of <span class="text-accentgold-400">Gaborone.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-200 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            From budget cottages to luxury apartments and high-rise CBD suites, we offer clean, fully furnished short-stay accommodation designed for business travelers, couples, and weekend getaways.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#contact"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accentgold-400 hover:bg-accentgold-500 text-stay-950 font-extrabold px-7 py-3.5 rounded-xl shadow-lg transition-all active:scale-95">
+              Book Direct on WhatsApp
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </a>
+            <a href="https://airbnb.com/p/gaone" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-7 py-3.5 rounded-xl transition-all active:scale-95">
+              View on Airbnb
+            </a>
+          </div>
+
+          <!-- Quick Direct Contact -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-2 text-xs sm:text-sm text-stone-300">
+            <span>📞 +267 71 788 673</span>
+            <span>🗣️ English &amp; Setswana</span>
+          </div>
+        </div>
+
+        <!-- Right Hero Showcase Image -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-stay-800 aspect-[4/3]">
+            <img src="FB_IMG_1797938060199.jpg"
+                 onerror="this.src='https://placehold.co/800x600/14382C/FBBF24?text=Short+Stay+Apartment'"
+                 alt="Furnished apartment suite with emerald armchairs, gold cushions and plush bed"
+                 class="w-full h-full object-cover" />
+            <div class="absolute bottom-4 left-4 right-4 bg-stay-950/85 backdrop-blur-md border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-accentgold-400">Featured Suite</p>
+                <p class="text-sm font-semibold text-white">CBD High-Rise &bull; Fully Furnished</p>
+              </div>
+              <a href="https://wa.me/26771788673?text=Dumela%2C%20I%20would%20like%20to%20book%20the%20CBD%20apartment."
+                 target="_blank" rel="noopener noreferrer"
+                 class="shrink-0 bg-whatsapp-500 hover:bg-whatsapp-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition">
+                Reserve
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section (All 6 Uploaded Photos) -->
+  <section id="gallery" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-accentgold-600">Inside The Property</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-stay-900 tracking-tight">Explore Our Spaces</h2>
+          <p class="mt-3 text-stone-600 text-base">
+            Modern, clean interiors with city skyline views in Gaborone CBD—ready for short or extended stays.
+          </p>
+        </div>
+        <a href="https://www.tiktok.com/@poanovicapartment" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 text-sm font-bold text-stay-900 hover:text-accentgold-600 transition-colors shrink-0">
+          Watch tour on TikTok &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Photo 1: Living Lounge & Bed -->
+        <div class="group bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-lg transition-all">
+          <div class="aspect-[4/3] overflow-hidden bg-stone-200">
+            <img src="FB_IMG_1797938060199.jpg"
+                 onerror="this.src='https://placehold.co/600x450/0C241C/FBBF24?text=Lounge+%26+Bedroom'"
+                 alt="Emerald velvet armchairs, round coffee table and bed in studio suite"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-stay-900 text-sm">Plush Living &amp; Lounge Area</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Velvet seating &amp; cozy open-plan layout</p>
+          </div>
+        </div>
+
+        <!-- Photo 2: Kitchenette -->
+        <div class="group bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-lg transition-all">
+          <div class="aspect-[4/3] overflow-hidden bg-stone-200">
+            <img src="FB_IMG_1797938068127.jpg"
+                 onerror="this.src='https://placehold.co/600x450/0C241C/FBBF24?text=Modern+Kitchenette'"
+                 alt="White modern kitchenette with breakfast bar stools, toaster, kettle and stove"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-stay-900 text-sm">Fully Equipped Kitchenette</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Breakfast counter, stove, kettle &amp; toaster</p>
+          </div>
+        </div>
+
+        <!-- Photo 3: Master Bedroom -->
+        <div class="group bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-lg transition-all">
+          <div class="aspect-[4/3] overflow-hidden bg-stone-200">
+            <img src="FB_IMG_1797938065907.jpg"
+                 onerror="this.src='https://placehold.co/600x450/0C241C/FBBF24?text=Bedroom+Suite'"
+                 alt="Crisp white bedding with black and white patterned cushions and gold wall art"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-stay-900 text-sm">Crisp Hotel-Style Bedroom</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Fresh linens &amp; modern designer decor</p>
+          </div>
+        </div>
+
+        <!-- Photo 4: Entertainment Area -->
+        <div class="group bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-lg transition-all">
+          <div class="aspect-[4/3] overflow-hidden bg-stone-200">
+            <img src="FB_IMG_1797938057609.jpg"
+                 onerror="this.src='https://placehold.co/600x450/0C241C/FBBF24?text=TV+Lounge'"
+                 alt="Living room with green sofa, wall-mounted flat-screen TV and drapes"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-stay-900 text-sm">Smart TV &amp; Relaxation Corner</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Comfortable sofa &amp; blackout curtains</p>
+          </div>
+        </div>
+
+        <!-- Photo 5: Daytime City View -->
+        <div class="group bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-lg transition-all">
+          <div class="aspect-[4/3] overflow-hidden bg-stone-200">
+            <img src="FB_IMG_1797938063938.jpg"
+                 onerror="this.src='https://placehold.co/600x450/0C241C/FBBF24?text=Gaborone+Skyline+View'"
+                 alt="Daytime balcony view overlooking Gaborone CBD buildings and skyline"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-stay-900 text-sm">Scenic Gaborone CBD View</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Bright skyline overlooking the business district</p>
+          </div>
+        </div>
+
+        <!-- Photo 6: Building Exterior at Night -->
+        <div class="group bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-lg transition-all">
+          <div class="aspect-[4/3] overflow-hidden bg-stone-200">
+            <img src="FB_IMG_1797938055183.jpg"
+                 onerror="this.src='https://placehold.co/600x450/0C241C/FBBF24?text=CBD+Tower+Exterior'"
+                 alt="Illuminated high-rise apartment tower in Gaborone CBD at night"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-stay-900 text-sm">Prime High-Rise Residence</h3>
+            <p class="text-xs text-stone-500 mt-0.5">Secure access, close to banking &amp; dining</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights & Amenities -->
+  <section id="amenities" class="py-16 md:py-24 bg-stone-100 border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-accentgold-600">Guest Comfort</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-stay-900 tracking-tight">Everything You Need to Feel at Home</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+          <div class="text-2xl mb-3">📍</div>
+          <h3 class="font-bold text-stay-900">Prime Locations</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Gaborone CBD, Maun &amp; 5 more locations across Botswana.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+          <div class="text-2xl mb-3">🛏️</div>
+          <h3 class="font-bold text-stay-900">Fully Furnished</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Crisp linens, plush seating, smart TV, and blackout drapes.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+          <div class="text-2xl mb-3">🍳</div>
+          <h3 class="font-bold text-stay-900">Self-Catering Ready</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Modern kitchenette equipped with stove, kettle, toaster &amp; counter seating.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+          <div class="text-2xl mb-3">🕒</div>
+          <h3 class="font-bold text-stay-900">Always Open</h3>
+          <p class="mt-1.5 text-sm text-stone-600">Direct WhatsApp support in English &amp; Setswana for easy check-ins.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Channels: Airbnb, TikTok & Facebook -->
+  <section id="links" class="py-16 md:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-accentgold-600">Official Links</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-stay-900 tracking-tight">Book or Follow Us Online</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <a href="https://airbnb.com/p/gaone" target="_blank" rel="noopener noreferrer"
+           class="bg-stone-50 hover:bg-rose-50 border border-stone-200 hover:border-rose-200 rounded-2xl p-6 text-center transition-all group">
+          <div class="text-2xl mb-2">🏡</div>
+          <h3 class="font-bold text-stay-900 group-hover:text-rose-600 transition-colors">Airbnb</h3>
+          <p class="text-xs text-stone-500 mt-1">airbnb.com/p/gaone</p>
+        </a>
+
+        <a href="https://www.tiktok.com/@poanovicapartment" target="_blank" rel="noopener noreferrer"
+           class="bg-stone-50 hover:bg-stone-100 border border-stone-200 hover:border-stone-400 rounded-2xl p-6 text-center transition-all group">
+          <div class="text-2xl mb-2">🎬</div>
+          <h3 class="font-bold text-stay-900">TikTok</h3>
+          <p class="text-xs text-stone-500 mt-1">@poanovicapartment</p>
+        </a>
+
+        <a href="https://www.facebook.com/share/p/1VSVDtuCJd/" target="_blank" rel="noopener noreferrer"
+           class="bg-stone-50 hover:bg-blue-50 border border-stone-200 hover:border-blue-200 rounded-2xl p-6 text-center transition-all group">
+          <div class="text-2xl mb-2">📘</div>
+          <h3 class="font-bold text-stay-900 group-hover:text-blue-600 transition-colors">Facebook</h3>
+          <p class="text-xs text-stone-500 mt-1">Latest updates &amp; posts</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Stay Booking Form -->
+  <section id="contact" class="py-16 md:py-24 bg-stay-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-accentgold-400">Direct Booking</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Check Dates &amp; Rates</h2>
+          <p class="mt-4 text-stone-200 leading-relaxed">
+            Pick your preferred check-in dates, number of guests, and location. Submitting prepares a pre-filled WhatsApp inquiry straight to <strong>+267 71 788 673</strong>.
+          </p>
+
+          <div class="mt-8 space-y-3 text-sm text-stone-200">
+            <p>📞 <a href="tel:+26771788673" class="hover:text-accentgold-400 font-semibold">+267 71 788 673</a></p>
+            <p>📍 Gaborone, Maun &amp; 5+ locations in Botswana</p>
+            <p>🕒 Always open for inquiries</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="bg-white text-stone-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+            <form id="booking-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-sm font-semibold text-stay-900 mb-1.5">Full Name *</label>
+                  <input type="text" id="name" required placeholder="e.g., Kgosi Modise"
+                         class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-stay-900 focus:ring-2 focus:ring-stay-900/10 outline-none text-sm" />
+                </div>
+                <div>
+                  <label for="phone" class="block text-sm font-semibold text-stay-900 mb-1.5">Phone / WhatsApp *</label>
+                  <input type="tel" id="phone" required placeholder="+267 7X XXX XXX"
+                         class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-stay-900 focus:ring-2 focus:ring-stay-900/10 outline-none text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="checkin" class="block text-sm font-semibold text-stay-900 mb-1.5">Check-In Date *</label>
+                  <input type="date" id="checkin" required
+                         class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-stay-900 focus:ring-2 focus:ring-stay-900/10 outline-none text-sm" />
+                </div>
+                <div>
+                  <label for="checkout" class="block text-sm font-semibold text-stay-900 mb-1.5">Check-Out Date *</label>
+                  <input type="date" id="checkout" required
+                         class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-stay-900 focus:ring-2 focus:ring-stay-900/10 outline-none text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="location" class="block text-sm font-semibold text-stay-900 mb-1.5">Preferred Area *</label>
+                  <select id="location" required
+                          class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white focus:border-stay-900 focus:ring-2 focus:ring-stay-900/10 outline-none text-sm">
+                    <option value="Gaborone CBD Apartment">Gaborone CBD Apartment</option>
+                    <option value="Gaborone (Budget / Cottage)">Gaborone (Budget / Cottage)</option>
+                    <option value="Maun, Botswana">Maun, Botswana</option>
+                    <option value="Other Botswana Location">Other Botswana Location</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="guests" class="block text-sm font-semibold text-stay-900 mb-1.5">Guests *</label>
+                  <input type="number" id="guests" min="1" value="2" required
+                         class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-stay-900 focus:ring-2 focus:ring-stay-900/10 outline-none text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label for="notes" class="block text-sm font-semibold text-stay-900 mb-1.5">Special Requests (Optional)</label>
+                <textarea id="notes" rows="2" placeholder="Late check-in, long-stay discount inquiry, etc."
+                          class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-stay-900 focus:ring-2 focus:ring-stay-900/10 outline-none text-sm"></textarea>
+              </div>
+
+              <button type="submit"
+                      class="w-full bg-stay-900 hover:bg-stay-800 text-accentgold-400 font-bold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                Prepare WhatsApp Booking Inquiry
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="confirmation-box" class="hidden text-center py-6 space-y-5">
+              <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-2xl font-extrabold text-stay-900">Booking Inquiry Ready!</h3>
+                <p id="confirmation-summary" class="mt-2 text-sm text-stone-600 max-w-md mx-auto"></p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                <a id="whatsapp-send-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-semibold px-6 py-3 rounded-xl shadow transition">
+                  Send Straight to WhatsApp
+                </a>
+                <button id="reset-form-btn" type="button"
+                        class="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-stone-300 text-stone-700 font-semibold hover:bg-stone-50 transition">
+                  Edit / New Dates
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-stay-950 text-stone-400 py-10 border-t border-emerald-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+      <div class="text-center md:text-left">
+        <span class="font-bold text-white">Short Stay Accommodation</span> &bull; Gaborone &amp; Maun, Botswana
+        <p class="text-xs text-stone-500 mt-1">WhatsApp: +267 71 788 673</p>
+      </div>
+      <div class="text-xs text-stone-500 text-center md:text-right">
+        &copy; <span id="current-year"></span> Short Stay Accommodation. Concept preview mockup.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    const bookingForm = document.getElementById('booking-form');
+    const confirmationBox = document.getElementById('confirmation-box');
+    const confirmationSummary = document.getElementById('confirmation-summary');
+    const whatsappSendBtn = document.getElementById('whatsapp-send-btn');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    const BUSINESS_WHATSAPP = '26771788673';
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      try {
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const checkin = document.getElementById('checkin').value;
+        const checkout = document.getElementById('checkout').value;
+        const location = document.getElementById('location').value;
+        const guests = document.getElementById('guests').value;
+        const notes = document.getElementById('notes').value.trim() || 'No special requests.';
+
+        confirmationSummary.textContent = `Thanks, ${name}. Your inquiry for ${location} (${checkin} to ${checkout}, ${guests} guests) is ready to send on WhatsApp.`;
+
+        const waText = [
+          `Dumela Short Stay Accommodation, I would like to check availability:`,
+          `• Name: ${name}`,
+          `• Phone: ${phone}`,
+          `• Property/Area: ${location}`,
+          `• Check-In: ${checkin}`,
+          `• Check-Out: ${checkout}`,
+          `• Guests: ${guests}`,
+          `• Notes: ${notes}`
+        ].join('\n');
+
+        whatsappSendBtn.href = `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+        bookingForm.classList.add('hidden');
+        confirmationBox.classList.remove('hidden');
+      } catch (err) {
+        confirmationSummary.textContent = 'Please message +267 71 788 673 directly on WhatsApp to check availability.';
+        bookingForm.classList.add('hidden');
+        confirmationBox.classList.remove('hidden');
+      }
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      bookingForm.reset();
+      confirmationBox.classList.add('hidden');
+      bookingForm.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
